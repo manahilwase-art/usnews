@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook Post Studio</title>
+
+<style>
+/* ===================================================
+   FACEBOOK POST STUDIO
+   Modern Responsive UI
+=================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#111827;
+    color:white;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#9ca3af;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:25px;
+}
+
+.card{
+    background:#1f2937;
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+textarea{
+    width:100%;
+    min-height:220px;
+    resize:vertical;
+    background:#111827;
+    color:white;
+    border:1px solid #374151;
+    border-radius:10px;
+    padding:15px;
+    font-size:16px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#3b82f6;
+}
+
+.counter{
+    display:flex;
+    justify-content:space-between;
+    margin-top:12px;
+    color:#9ca3af;
+    font-size:14px;
+}
+
+.optimal{
+    margin-top:8px;
+    font-size:13px;
+    color:#60a5fa;
+}
+
+.emojiBar{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.emojiBar button{
+    font-size:20px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#374151;
+    transition:.2s;
+}
+
+.emojiBar button:hover{
+    transform:scale(1.1);
+}
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+button.action{
+    padding:12px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    transition:.2s;
+}
+
+.save{
+    background:#10b981;
+}
+
+.copy{
+    background:#2563eb;
+}
+
+.clear{
+    background:#ef4444;
+}
+
+button.action:hover{
+    transform:translateY(-2px);
+}
+
+/* Preview */
+
+.preview{
+    background:white;
+    color:black;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.fbHeader{
+    display:flex;
+    align-items:center;
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    background:#1877f2;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+.name{
+    font-weight:bold;
+}
+
+.time{
+    color:#666;
+    font-size:13px;
+}
+
+.postContent{
+    white-space:pre-wrap;
+    padding:20px;
+    min-height:220px;
+    line-height:1.6;
+    font-size:17px;
+}
+
+.historyTitle{
+    margin-top:30px;
+    margin-bottom:15px;
+}
+
+.postItem{
+    background:#111827;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:12px;
+    border:1px solid #374151;
+}
+
+.postItem p{
+    color:#d1d5db;
+    margin-bottom:12px;
+    white-space:pre-wrap;
+    max-height:120px;
+    overflow:hidden;
+}
+
+.smallButtons{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.smallButtons button{
+    border:none;
+    border-radius:6px;
+    padding:8px 12px;
+    cursor:pointer;
+    color:white;
+}
+
+.editBtn{background:#2563eb;}
+.copyBtn{background:#10b981;}
+.deleteBtn{background:#ef4444;}
+
+@media(max-width:900px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📘 Facebook Post Studio</h1>
+<p class="subtitle">Create • Preview • Save • Copy Facebook Posts</p>
+
+<div class="grid">
+
+<!-- LEFT -->
+<div class="card">
+
+<h2>Create Post</h2>
+
+<textarea id="postInput" placeholder="What's on your mind?"></textarea>
+
+<div class="counter">
+<span id="charCount">Characters: 0</span>
+<span id="wordCount">Words: 0</span>
+</div>
+
+<div class="optimal">
+Recommended: 40–120 words for engaging Facebook posts.
+</div>
+
+<div class="emojiBar">
+
+<button onclick="addEmoji('😀')">😀</button>
+<button onclick="addEmoji('😍')">😍</button>
+<button onclick="addEmoji('🔥')">🔥</button>
+<button onclick="addEmoji('🎉')">🎉</button>
+<button onclick="addEmoji('❤️')">❤️</button>
+<button onclick="addEmoji('👍')">👍</button>
+<button onclick="addEmoji('🙏')">🙏</button>
+<button onclick="addEmoji('😂')">😂</button>
+<button onclick="addEmoji('🚀')">🚀</button>
+<button onclick="addEmoji('✨')">✨</button>
+
+</div>
+
+<div class="buttons">
+
+<button class="action save" onclick="saveDraft()">💾 Save Draft</button>
+
+<button class="action copy" onclick="copyPost()">📋 Copy Post</button>
+
+<button class="action clear" onclick="clearEditor()">🗑 Clear</button>
+
+</div>
+
+<h2 class="historyTitle">Saved Drafts</h2>
+
+<div id="history"></div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="card">
+
+<h2 style="margin-bottom:15px;">Live Facebook Preview</h2>
+
+<div class="preview">
+
+<div class="fbHeader">
+<div class="avatar"></div>
+
+<div>
+<div class="name">Your Name</div>
+<div class="time">Just now 🌍</div>
+</div>
+
+</div>
+
+<div class="postContent" id="previewText">
+Start typing to see your Facebook post...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/*=========================================
+ FACEBOOK POST STUDIO
+==========================================*/
+
+const textarea=document.getElementById("postInput");
+const preview=document.getElementById("previewText");
+const charCount=document.getElementById("charCount");
+const wordCount=document.getElementById("wordCount");
+
+const STORAGE_KEY="facebook_post_studio";
+
+/* Live Update */
+
+textarea.addEventListener("input",updateUI);
+
+function updateUI(){
+
+let text=textarea.value;
+
+preview.textContent=text||"Start typing to see your Facebook post...";
+
+charCount.textContent="Characters: "+text.length;
+
+let words=text.trim().length?text.trim().split(/\s+/).length:0;
+
+wordCount.textContent="Words: "+words;
+
+}
+
+/* Emoji */
+
+function addEmoji(emoji){
+
+textarea.value+=emoji+" ";
+
+updateUI();
+
+textarea.focus();
+
+}
+
+/* Copy */
+
+function copyPost(){
+
+navigator.clipboard.writeText(textarea.value);
+
+alert("Post copied to clipboard!");
+
+}
+
+/* Save */
+
+function saveDraft(){
+
+let text=textarea.value.trim();
+
+if(!text){
+
+alert("Write something first.");
+
+return;
+
+}
+
+let posts=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+
+posts.unshift({
+
+id:Date.now(),
+
+text:text
+
+});
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));
+
+renderHistory();
+
+alert("Draft saved!");
+
+}
+
+/* Render */
+
+function renderHistory(){
+
+let posts=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+
+const history=document.getElementById("history");
+
+history.innerHTML="";
+
+if(posts.length===0){
+
+history.innerHTML="<p style='color:#9ca3af'>No drafts saved.</p>";
+
+return;
+
+}
+
+posts.forEach(post=>{
+
+const div=document.createElement("div");
+
+div.className="postItem";
+
+div.innerHTML=`
+
+<p>${escapeHTML(post.text)}</p>
+
+<div class="smallButtons">
+
+<button class="copyBtn" onclick="copyDraft(${post.id})">Copy Text</button>
+
+<button class="editBtn" onclick="editDraft(${post.id})">Edit</button>
+
+<button class="deleteBtn" onclick="deleteDraft(${post.id})">Delete</button>
+
+</div>
+
+`;
+
+history.appendChild(div);
+
+});
+
+}
+
+/* Copy Draft */
+
+function copyDraft(id){
+
+let posts=getPosts();
+
+let post=posts.find(p=>p.id===id);
+
+navigator.clipboard.writeText(post.text);
+
+alert("Copied!");
+
+}
+
+/* Edit */
+
+function editDraft(id){
+
+let posts=getPosts();
+
+let post=posts.find(p=>p.id===id);
+
+textarea.value=post.text;
+
+updateUI();
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+/* Delete */
+
+function deleteDraft(id){
+
+let posts=getPosts().filter(p=>p.id!==id);
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));
+
+renderHistory();
+
+}
+
+/* Helper */
+
+function getPosts(){
+
+return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+
+}
+
+/* Clear */
+
+function clearEditor(){
+
+if(confirm("Clear editor?")){
+
+textarea.value="";
+
+updateUI();
+
+}
+
+}
+
+/* Escape HTML */
+
+function escapeHTML(text){
+
+return text
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;");
+
+}
+
+/* Initial */
+
+renderHistory();
+
+updateUI();
+
+</script>
+
+</body>
+</html>{\rtf1}
